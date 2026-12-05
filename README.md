@@ -1,296 +1,169 @@
-# Anue Style Scout
+# ANUE — AI-Powered Fashion & Beauty Store Assistant
 
-Build ANUE — A Premium Fashion, Beauty & Lifestyle E-commerce Website
+**A luxury-inspired fashion and beauty storefront with an AI shopping assistant and automated order-request processing.**
 
-Project overview
+<p align="center">
+  <a href="https://anue-style-scout.lovable.app/">Visit the Live Website</a>
+</p>
 
-Create a polished, modern, luxury e-commerce website for ANUE, a fictional premium fashion, beauty, and lifestyle brand.
+## Overview
+
+ANUE is a web-based fashion, beauty, and lifestyle storefront built to demonstrate how an AI-powered customer assistant can be integrated with a website and business automation workflow.
+
+The website provides a customer-facing shopping experience, while an n8n workflow handles product enquiries, retrieves inventory information from Google Sheets, collects order details, records confirmed order requests, and sends email notifications to the store owner.
+
+This project combines frontend development, AI-assisted interactions, spreadsheet-based data management, and workflow automation in one system.
 
-The website must look like a sophisticated commercial brand, not a student project, generic template, or basic AI-generated storefront.
+## Features
 
-The goal is to create a visually impressive, responsive storefront with an integrated AI shopping assistant powered by an existing n8n automation workflow.
+- **Luxury storefront:** Responsive website with fashion, beauty, and lifestyle sections.
+- **AI shopping assistant:** Answers relevant questions about products and the store.
+- **Product catalogue integration:** Retrieves product information from Google Sheets.
+- **Product-specific search:** Handles enquiries about listed and unlisted products.
+- **Order request workflow:** Collects customer details and order requirements through conversation.
+- **Order confirmation:** Summarizes the request and asks for confirmation before submission.
+- **Automated order records:** Saves confirmed order requests to a separate Google Sheets spreadsheet.
+- **Email notifications:** Sends order-request information to the store owner through Gmail.
+- **Conversation memory:** Maintains conversational context where configured.
+- **Error handling:** Provides a response when the chatbot cannot complete a request.
 
-1. Brand identity
+## Technology Stack
 
-Brand name: ANUE
+| Technology | Purpose |
+|---|---|
+| Lovable | Website development and publishing |
+| n8n | Workflow automation and AI agent orchestration |
+| OpenAI API | Language model powering the assistant |
+| Google Sheets | Product catalogue and order records |
+| Gmail integration | Email notifications |
+| GitHub | Source-code version control and documentation |
 
-Brand positioning: Modern luxury, understated elegance, refined femininity, and premium lifestyle.
+## System Architecture
 
-Brand tagline: FASHION · BEAUTY · LIFESTYLE
+The application follows a frontend-and-automation architecture.
 
-Use the approved ANUE logo as the primary brand identity. The main logo features elegant serif lettering with a small star accent and the brand tagline. Secondary monograms may be used on category pages, provided they remain consistent with the primary identity.
+1. **Customer interface:** A visitor opens the ANUE website and interacts with the floating chat assistant.
+2. **Chat integration:** The website sends chat messages to the configured n8n chat endpoint.
+3. **AI processing:** The n8n AI Agent interprets the customer's request and follows the configured system instructions.
+4. **Inventory lookup:** The connected Google Sheets tool retrieves relevant product information.
+5. **Order collection:** When a customer wants to place an order request, the assistant collects the necessary details and presents a summary for confirmation.
+6. **Order recording:** After confirmation, the workflow records the order request in the Orders spreadsheet.
+7. **Email notification:** The workflow sends an email notification to the store owner.
+8. **Customer response:** The assistant responds according to the workflow result.
 
-Colour palette
+### Architecture Diagram
 
-Use a restrained, coordinated palette:
+```mermaid
+flowchart TD
+    A[Customer] --> B[ANUE Website]
+    B --> C[n8n Chat Workflow]
+    C --> D[AI Agent]
+    D --> E[Google Sheets: Products]
+    D --> F[Order Confirmation]
+    F --> G[Google Sheets: Orders]
+    F --> H[Gmail Notification]
+    D --> I[Chat Response]
+    I --> B
+```
 
-Warm ivory: #F5F0E8
+## Data Management
 
-Champagne gold: #C5AD7A
+The project uses two separate Google Sheets spreadsheets.
 
-Muted taupe: #B5A18C
+### Products Spreadsheet
 
-Espresso brown: #45362E
+Stores the product catalogue, including fields such as:
 
-Soft black: #252321
+- Product ID
+- Product name
+- Category and subcategory
+- Description
+- Price
+- Stock
+- Variants
+- Active status
 
-White: #FFFFFF
+### Orders Spreadsheet
 
-Use ivory and white as the primary backgrounds, espresso or soft black for text, and champagne gold sparingly for accents.
+Stores order-request information, including fields such as:
 
-Avoid excessive gold, glossy gradients, bright colours, cartoon illustrations, and unnecessary decorative elements.
+- Order ID and date
+- Customer name and contact
+- Product ID and product name
+- Category and variant
+- Quantity
+- Unit price and total price
+- Request status
 
-Typography
+The chatbot should use the connected catalogue as its source of product information rather than inventing product names, prices, or availability.
 
-Pair elegant, high-contrast serif typography for headings with clean, readable sans-serif typography for body text and navigation.
+## Testing and Validation
 
-Use generous spacing, consistent alignment, subtle borders, and a clear visual hierarchy.
+The following behaviours have been tested on the published website:
 
-2. Homepage design
+- Product enquiries for items in the catalogue.
+- Handling enquiries about products not listed in the catalogue.
+- Retrieving product information from the inventory spreadsheet.
+- Collecting order details through conversation.
+- Asking for confirmation before submitting an order request.
+- Recording order requests in the Orders spreadsheet.
+- Sending email notifications to the store owner.
+- Connecting the published website to the n8n workflow.
 
-Create a premium editorial-style homepage.
+These tests validate the demonstrated workflow; they do not imply that payment processing or commercial fulfilment has been implemented.
 
-Announcement bar
+## Limitations
 
-Include a slim, understated announcement bar at the top for a short brand message. Do not invent delivery promises or discounts.
+- The current implementation records order requests; it does not process payments.
+- Order fulfilment and delivery require a separate process.
+- Product answers depend on the catalogue data and workflow configuration.
+- The assistant's availability depends on the connected services and their usage limits.
+- The website's published availability does not guarantee that all backend services will always be available.
 
-Header
+## Security and Privacy
 
-Include:
+- API keys, passwords, and credentials must remain in secure configuration settings.
+- Private webhook URLs must not be committed to a public repository.
+- Real customer information and order records must not be included in public files or screenshots.
+- Only fictional or anonymized data should be used for demonstrations.
+- Customer information should be handled according to an appropriate privacy notice and data-retention policy.
 
-ANUE logo on the left or centre, depending on the layout.
+## Running the Project Locally
 
-Navigation links: HOME, FASHION, BEAUTY, ABOUT ANUE.
+The frontend source code is maintained in this repository. To run it locally, first ensure that Node.js and npm are installed.
 
-Search icon.
-
-Shopping bag icon if a functional cart is implemented.
-
-Keep the header elegant and uncluttered. Make it responsive on mobile devices.
-
-Hero section
-
-Create a large, visually striking editorial hero featuring high-quality fashion photography, refined typography, and generous negative space.
-
-Suggested headline: “Elegance, in Every Detail.”
-
-Supporting text: “Discover a considered collection of fashion, beauty and everyday essentials.”
-
-Include a primary button labelled “EXPLORE THE COLLECTION” and a secondary link to the beauty collection.
-
-The hero should feel like a luxury brand campaign rather than a conventional online shop banner.
-
-Featured collections
-
-Create two visually distinct collection sections:
-
-FASHION — clothing, bags and accessories.
-
-BEAUTY & PERSONAL CARE — skincare, haircare and selected beauty essentials.
-
-Use large editorial photographs, concise headings, and subtle hover effects.
-
-Curated products
-
-Display a carefully selected collection of products in an elegant product grid.
-
-Each product card should support:
-
-Product image.
-
-Product name.
-
-Category.
-
-Price.
-
-Optional colour or size variants when configured.
-
-A product details action.
-
-Keep the cards consistent and avoid overcrowding the page.
-
-Use clearly identified sample catalogue data. Do not invent real customer reviews, certifications, brand partnerships, or product claims.
-
-Brand story
-
-Add a short section introducing ANUE's philosophy of light, grace, simplicity, and considered design.
-
-Footer
-
-Include links for About, Contact, Fashion, Beauty, Privacy Policy, and Terms. Use placeholder contact details only when clearly marked as placeholders.
-
-3. Product catalogue and categories
-
-Create a structured catalogue with two main categories.
-
-Fashion
-
-Include sample products such as:
-
-Tailored tops.
-
-Dresses.
-
-Shirts and trousers.
-
-Bags.
-
-Fashion accessories.
-
-Beauty and personal care
-
-Include sample products such as:
-
-Facial cleansers.
-
-Moisturisers.
-
-Serums.
-
-Haircare products.
-
-Everyday personal-care essentials.
-
-Use a consistent product-data structure containing product ID, name, category, description, price, availability, and any relevant variants.
-
-Product prices and availability shown by the chatbot must come from the connected inventory data, not invented AI responses.
-
-The initial version should use a curated catalogue rather than hundreds of products.
-
-4. AI shopping assistant
-
-Integrate a floating chatbot button in the bottom-right corner of the website.
-
-The chatbot should feel like a natural part of the ANUE brand. Use a minimal icon, a refined chat panel, readable messages, and understated colours.
-
-When clicked, the chat panel should open without navigating the customer away from the current page.
-
-Suggested welcome message:
-
-“Welcome to ANUE. How may I assist you today?”
-
-The chatbot should support:
-
-Product searches.
-
-Product price enquiries.
-
-Availability checks.
-
-Questions about catalogue information.
-
-Order requests.
-
-Customer detail collection.
-
-Order summaries and explicit confirmation before submission.
-
-The assistant must remain restricted to relevant store enquiries.
-
-5. Connect to the existing n8n workflow
-
-Use the existing n8n workflow as the backend rather than rebuilding the automation.
-
-The existing workflow uses:
-
-An AI Agent and chat model.
-
-Google Sheets for product inventory.
-
-Google Sheets for order records.
-
-Gmail for order-request notifications.
-
-Conversation memory where configured.
-
-Connect the website chat interface to the appropriate n8n chat endpoint using the supported integration method.
-
-Preserve the working inventory lookup, order confirmation, order-record storage, and email notification logic.
-
-Do not expose API keys, credentials, private webhook secrets, or other sensitive information in frontend JavaScript.
-
-Handle connection errors gracefully. If the chatbot is unavailable, show a clear message instead of pretending that an order was submitted.
-
-Do not claim an order was saved or an email was sent unless the backend confirms success.
-
-6. Design and interaction requirements
-
-The website must:
-
-Be fully responsive on desktop, tablet, and mobile.
-
-Have consistent spacing, typography, and colours.
-
-Use high-quality, appropriately licensed or generated product imagery.
-
-Include subtle transitions and hover states.
-
-Provide accessible contrast, keyboard navigation, and visible focus states.
-
-Avoid excessive animations and unnecessary pop-ups.
-
-Load efficiently and avoid oversized images.
-
-Keep navigation and chatbot controls usable on small screens.
-
-The result should resemble a thoughtfully art-directed luxury e-commerce brand.
-
-7. Technical requirements
-
-Generate clean, maintainable HTML, CSS, and JavaScript, or use the framework supported by the selected website-generation tool.
-
-Separate the website interface from the n8n backend logic.
-
-Keep product information structured so the catalogue can be updated easily.
-
-If the tool generates a static frontend, do not simulate real ordering, payment, inventory updates, or chatbot functionality with fake responses.
-
-Use the actual connected backend for live features and clearly identify any demonstration-only functionality.
-
-Do not implement real payment processing in this initial version.
-
-8. Deliverables
-
-Generate:
-
-A complete homepage.
-
-Fashion and beauty category sections or pages.
-
-Reusable product cards.
-
-A responsive navigation header and footer.
-
-A floating chatbot interface.
-
-The necessary frontend integration points for the existing n8n workflow.
-
-Clear setup instructions.
-
-A short explanation of which features are functional and which still require configuration.
-
-The final result should feel like a premium, coherent ANUE brand experience that is suitable for a software portfolio, GitHub project, and technical demonstration.
-
-This project was built with [Lovable](https://lovable.dev).
-
-**Live app**: https://anue-style-scout.lovable.app
-
-## Build with Lovable
-
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/d5cf4f1b-07f2-564c-99e5-07a23a595e19).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
-
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
-
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
+```bash
+git clone https://github.com/anushkadhurve05/anue-style-scout.git
+cd anue-style-scout
+npm install
 npm run dev
 ```
+
+The exact commands and environment configuration may vary depending on the repository's current project structure.
+
+The n8n workflow and connected services require separate configuration. Do not place credentials or private webhook URLs directly in frontend source code.
+
+## Future Improvements
+
+- More precise product search and filtering for larger catalogues.
+- Improved handling of ambiguous product enquiries.
+- Customer order-status enquiries.
+- More comprehensive automated testing and monitoring.
+- Additional accessibility and mobile usability improvements.
+- Payment integration if required for a future commercial version.
+
+## Project Links
+
+- **Live Website:** https://anue-style-scout.lovable.app/
+- **GitHub Repository:** https://github.com/anushkadhurve05/anue-style-scout
+
+## Project Purpose
+
+ANUE is a portfolio project demonstrating frontend development, AI-assisted customer interactions, spreadsheet-based inventory management, and business workflow automation.
+
+It illustrates how separate tools can be connected to create a practical customer-service and order-request system.
+
+---
+
+*Built with Lovable, n8n, OpenAI, Google Sheets, and Gmail integration.*
+
