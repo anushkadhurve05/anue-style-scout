@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- The AI assistant talks to the user's existing n8n workflow only through `src/lib/chat.server.ts` (server function), using the `N8N_CHAT_WEBHOOK_URL` secret; the URL never ships to the browser.
+- Chat failures must return `{ ok: false }` with a "nothing submitted" message; never fake replies or order confirmations.
+- `src/data/catalogue.ts` is sample display data; live prices/stock come from the n8n inventory sheet.
+- Design tokens (ivory, gold, taupe, espresso; Cormorant Garamond + Jost) live in `src/styles.css`; square corners (radius 0).
